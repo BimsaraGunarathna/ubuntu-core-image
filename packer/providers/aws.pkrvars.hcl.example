@@ -1,0 +1,14 @@
+# AWS Provider Variables
+# Copy this file to aws.pkrvars.hcl and update with your values
+
+# AWS Configuration
+aws_region        = "us-east-1"
+aws_instance_type = "t2.micro"
+aws_source_ami    = "ami-0c7217cdde317cfec"  # Ubuntu 22.04 in us-east-1
+aws_ami_name_prefix = "ubuntu-22-04-docker"
+aws_ami_description = "Ubuntu 22.04 with Docker 22 and SSH password auth"
+
+# Common VM Settings (override defaults from common/variables.pkr.hcl)
+vm_username = "ubuntu"
+vm_password = "ubuntu"  # CHANGE THIS IN PRODUCTION!
+vm_name     = "ubuntu-22-04-docker"

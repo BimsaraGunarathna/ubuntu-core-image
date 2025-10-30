@@ -1,0 +1,36 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US
+  keyboard:
+    layout: us
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - openssh-server
+    - qemu-guest-agent
+    - cloud-init
+  storage:
+    layout:
+      name: direct
+  identity:
+    hostname: ubuntu-template
+    username: ubuntu
+    password: $6$rounds=4096$saltsaltsal$L8gqFPL7xbMSbHJJP0FLbSo6Qm3PFD9YPxCgEPVqVMOxvt4zBqnP2qP4cEHgCvEpDLhQPRmJXIaJQcZO0/
+  user-data:
+    disable_root: false
+    chpasswd:
+      expire: false
+    users:
+      - name: ubuntu
+        passwd: $6$rounds=4096$saltsaltsal$L8gqFPL7xbMSbHJJP0FLbSo6Qm3PFD9YPxCgEPVqVMOxvt4zBqnP2qP4cEHgCvEpDLhQPRmJXIaJQcZO0/
+        lock_passwd: false
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        shell: /bin/bash
+  late-commands:
+    - echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/ubuntu
+    - chmod 440 /target/etc/sudoers.d/ubuntu
+    - sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' /target/etc/ssh/sshd_config
+    - sed -i 's/^#*PermitRootLogin.*/PermitRootLogin no/' /target/etc/ssh/sshd_config
+    - curtin in-target --target=/target -- systemctl enable ssh

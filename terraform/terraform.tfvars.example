@@ -1,0 +1,52 @@
+# Proxmox Connection
+proxmox_url      = "https://192.168.1.10:8006"
+proxmox_username = "root@pam"
+proxmox_password = "your-proxmox-password"
+proxmox_node     = "pve"
+proxmox_insecure = true
+
+# Template Configuration
+# NOTE: Get this ID from Proxmox after creating the template with Packer
+# You can find it in the Proxmox UI or by running: qm list
+template_vm_id = 9000
+
+# VM Configuration
+vm_count       = 3
+vm_name_prefix = "docker-vm"
+vm_description = "Docker VM with Ubuntu 22.04"
+vm_cores       = 2
+vm_memory      = 2048
+vm_disk_size   = 20
+
+# Storage
+vm_disk_datastore = "local-lvm"
+
+# Network
+vm_network_bridge = "vmbr0"
+
+# IP Configuration - Option 1: DHCP (recommended for most cases)
+vm_use_dhcp = true
+
+# IP Configuration - Option 2: Static IPs
+# Uncomment and configure these if you want static IPs (set vm_use_dhcp = false)
+# vm_use_dhcp          = false
+# vm_ip_address_prefix = "192.168.1."
+# vm_ip_start          = 100  # First VM will be 192.168.1.100, second 192.168.1.101, etc.
+# vm_ip_netmask        = 24
+# vm_gateway           = "192.168.1.1"
+
+# VM Access
+vm_username = "ubuntu"
+vm_password = "ubuntu"  # CHANGE THIS IN PRODUCTION!
+
+# SSH keys are NOT required - password authentication is enabled by default
+# You can optionally add SSH keys for additional security, but VMs work without them
+# vm_ssh_keys = [
+#   "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... user@host"
+# ]
+
+# Optional: Additional tags
+# vm_tags = ["production", "web-server"]
+
+# VM Behavior
+vm_start_on_create = true
